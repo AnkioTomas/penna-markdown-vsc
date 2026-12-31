@@ -29,6 +29,9 @@ export interface PennaBootPayload {
   lineNumbers: boolean;
   shortcuts: boolean;
   previewMaxWidth: number;
+  fontFamily: string;
+  fontSize: number;
+  fontStyle: string;
   syntaxOptions: PennaBootSyntaxOptions;
   uploadEnabled: boolean;
   aiEnabled: boolean;
@@ -126,6 +129,9 @@ export class PennaEditorProvider implements vscode.CustomTextEditorProvider {
       lineNumbers: config.getItem<boolean>("ui.lineNumbers", true),
       shortcuts: config.getItem<boolean>("ui.shortcuts", true),
       previewMaxWidth: config.getItem<number>("ui.previewMaxWidth", 720),
+      fontFamily: config.getItem<string>("ui.fontFamily", ""),
+      fontSize: config.getItem<number>("ui.fontSize", 0),
+      fontStyle: config.getItem<string>("ui.fontStyle", "normal"),
       syntaxOptions: buildSyntaxOptions(),
       uploadEnabled: isUploadEnabled(),
       aiEnabled: config.getItem<boolean>("ai.enabled", false),

@@ -124,6 +124,37 @@
             "order": 7,
             "scope": "resource",
             "markdownDescription": "仅预览布局下的正文最大宽度（px）。分栏布局由窗口决定，此项不生效。\n\n默认：`720`。"
+          },
+          "pennaMarkdown.ui.fontFamily": {
+            "type": "string",
+            "default": "",
+            "order": 8,
+            "scope": "resource",
+            "markdownDescription": "编辑区与预览区的正文字体。可按优先级填写多个本机字体，用逗号分隔，如 `'Microsoft YaHei', sans-serif`。留空沿用主题字体。"
+          },
+          "pennaMarkdown.ui.fontSize": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 100,
+            "order": 9,
+            "scope": "resource",
+            "markdownDescription": "编辑区与预览区的正文字号（px）。`0` 表示沿用主题字号。"
+          },
+          "pennaMarkdown.ui.fontStyle": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "italic"
+            ],
+            "enumDescriptions": [
+              "沿用主题样式",
+              "斜体"
+            ],
+            "default": "normal",
+            "order": 10,
+            "scope": "resource",
+            "markdownDescription": "编辑区与预览区的正文字形。"
           }
         }
       },
