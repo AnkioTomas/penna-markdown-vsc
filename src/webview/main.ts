@@ -26,6 +26,9 @@ interface PennaBoot {
   lineNumbers: boolean;
   shortcuts: boolean;
   previewMaxWidth: number;
+  fontFamily: string;
+  fontSize: number;
+  fontStyle: string;
   syntaxOptions: SyntaxOptions;
   uploadEnabled: boolean;
   aiEnabled: boolean;
@@ -139,6 +142,21 @@ class PennaWebviewApp {
     return editorOptions;
   }
 
+  private applyFont({ fontFamily, fontSize, fontStyle }: PennaBoot): void {
+    const family = typeof fontFamily === "string" ? fontFamily.trim() : "";
+    // 只接受字体列表，排除 var() 等动态 CSS 函数。
+    const useFamily =
+      !!family && !/[()]/.test(family) && CSS.supports("font-family", family);
+    const useSize = Number.isInteger(fontSize) && fontSize > 0 && fontSize <= 100;
+
+    // 重建时复用根元素，清除旧设置后让各主题接管默认样式。
+    this.root.style.setProperty("--penna-vsc-font-family", useFamily ? family : "");
+    this.root.style.setProperty("--penna-vsc-font-size", useSize ? `${fontSize}px` : "");
+    this.root.classList.toggle("penna-custom-font", useFamily);
+    this.root.classList.toggle("penna-custom-size", useSize);
+    this.root.classList.toggle("penna-italic", fontStyle === "italic");
+  }
+
   private createEditor(boot: PennaBoot): void {
     this.muteChange = true;
 
@@ -182,6 +200,7 @@ class PennaWebviewApp {
       editor: this.buildEditorOptions(boot),
     };
 
+    this.applyFont(boot);
     this.editor = new Penna(this.root, options);
 
     this.editor.eventBus.on("editor:change", (payload: EditorChangePayload) => {

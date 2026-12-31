@@ -5,3 +5,19 @@ body {
   height: 100%;
   overflow: hidden;
 }
+
+#penna-root.penna-custom-font :is(.penna-editor-cm .cm-content, .penna-preview > .penna-render) {
+  font-family: var(--penna-vsc-font-family);
+}
+
+#penna-root.penna-custom-size :is(.penna-editor-cm .cm-content, .penna-preview > .penna-render) {
+  font-size: var(--penna-vsc-font-size);
+}
+
+#penna-root.penna-italic :is(.penna-editor-cm .cm-content, .penna-preview > .penna-render) {
+  font-style: italic;
+}
+
+#penna-root.penna-italic :is(.penna-editor-cm .cm-code, .penna-preview pre, .penna-preview code) {
+  font-style: normal;
+}

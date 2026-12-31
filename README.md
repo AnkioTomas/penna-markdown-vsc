@@ -72,6 +72,19 @@ code --install-extension ./dist/penna-markdown-vsc.vsix
 | `ui.statusbar` | 底部状态栏 | `true` |
 | `ui.sidebar` | 侧边栏 | `true` |
 | `ui.lineNumbers` | 行号 | `true` |
+| `ui.fontFamily` | 编辑区和预览区的正文字体，留空沿用主题字体 | `""` |
+| `ui.fontSize` | 正文字号（px），`0` 沿用主题字号 | `0` |
+| `ui.fontStyle` | `normal` 沿用主题样式，`italic` 使用斜体 | `normal` |
+
+例如，在 `settings.json` 中按优先级指定本机字体和后备字体。行内代码和代码块保留等宽字体。
+
+```json
+{
+  "pennaMarkdown.ui.fontFamily": "'Microsoft YaHei', 'PingFang SC', sans-serif",
+  "pennaMarkdown.ui.fontSize": 18,
+  "pennaMarkdown.ui.fontStyle": "italic"
+}
+```
 
 ### 上传
 
